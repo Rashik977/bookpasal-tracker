@@ -12,7 +12,7 @@
 // set BP_COOKIE to the session cookie value ("name=value") or use the
 // claude-in-chrome skill instead.
 import { spawn } from "node:child_process";
-import { writeFileSync, mkdirSync, mkdtempSync, rmSync, existsSync } from "node:fs";
+import { writeFileSync, readFileSync, mkdirSync, mkdtempSync, rmSync, existsSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { tmpdir } from "node:os";
@@ -54,17 +54,25 @@ const cleanup = () => { try { proc.kill(); } catch {} try { rmSync(profile, { re
 const fail = (msg) => { console.error(`ERROR: ${msg}`); cleanup(); process.exit(1); };
 setTimeout(() => fail("timed out after 60s"), 60000).unref();
 
-const wsBase = await new Promise((res, rej) => {
+// Find the DevTools port: from stderr, or from the DevToolsActivePort file
+// Chrome writes into the profile (the reliable path on Windows).
+const port = await new Promise((res, rej) => {
   let buf = "";
   proc.stderr.on("data", (d) => {
     buf += d;
-    const m = buf.match(/DevTools listening on (ws:\/\/[^\s]+)/);
+    const m = buf.match(/DevTools listening on ws:\/\/[^:]+:(\d+)\//);
     if (m) res(m[1]);
   });
-  proc.on("exit", () => rej(new Error("browser exited early")));
+  const portFile = join(profile, "DevToolsActivePort");
+  const poll = setInterval(() => {
+    try {
+      const p = readFileSync(portFile, "utf8").split(/\r?\n/)[0].trim();
+      if (p) { clearInterval(poll); res(p); }
+    } catch {}
+  }, 200);
+  proc.on("exit", () => { clearInterval(poll); rej(new Error("browser exited early")); });
 }).catch((e) => fail(e.message));
 
-const port = new URL(wsBase).port;
 const targets = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
 const page = targets.find((t) => t.type === "page");
 const ws = new WebSocket(page.webSocketDebuggerUrl);
@@ -109,5 +117,7 @@ try {
   fail(e.message);
 }
 ws.close();
+// Let the browser exit before deleting its profile (Windows locks open files).
+await new Promise((r) => { proc.once("exit", r); proc.kill(); setTimeout(r, 3000); });
 cleanup();
 process.exit(0);

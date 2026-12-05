@@ -21,10 +21,10 @@ fi
 
 ITEMS_JSON=$(gh project item-list "$PROJECT_NUMBER" --owner "$PROJECT_OWNER" --format json --limit 100)
 
-node -e '
+printf '%s' "$ITEMS_JSON" | node -e '
 const fs = require("fs");
 const targetUser = process.argv[1].toLowerCase();
-const data = JSON.parse(process.argv[2]);
+const data = JSON.parse(fs.readFileSync(0, "utf8")); // stdin: argv would hit the ~32K command-line limit on Windows
 
 const priorityOrder = {
   "very high": 1,
@@ -110,4 +110,4 @@ for (const c of candidates) {
 console.log("-".repeat(115));
 console.log(`Blocked/Blocking tickets assigned to ${targetUser}: ${blockedCount}`);
 console.log("");
-' "$TARGET_USER" "$ITEMS_JSON"
+' "$TARGET_USER"
