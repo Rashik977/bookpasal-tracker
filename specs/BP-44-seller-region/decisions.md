@@ -44,3 +44,16 @@
 - S10: `distanceOrderSql` uses `CASE users.pickup_area WHEN ? THEN ?::numeric ... ELSE 9999 END` with every slug/km bound (no interpolation). Nearest order is the first ORDER BY; existing order (created_at desc) is the tie-breaker. Book search only gets created_at as tie-breaker in nearest mode so the default order is unchanged.
 - S10: `sort` + `near` alone is a valid search (extends D15). Checkbox ui got an optional `disabled` prop for the toggle.
 - S10: No extra seed seller needed: seed already has sellers in baneshwor, bhaktapur-durbar-square and budhanilkantha.
+
+## Follow-up 1 (2026-12-06, after review by the developer) — supersedes D10, D11, D12, B12, B13, B16
+- F1: Incomplete profile (phone + area + address) = guest. `useAuthGuard().guard` opens the sign-in modal for guests and a new `CompleteProfileModal` ("Complete profile" -> `/profile?complete=1`, "Not now") for logged-in users with an incomplete profile. It covers add to cart, buy now, wishlist, questions, and sell actions.
+- F2: Sell pages (`app/sell/layout.tsx` -> `SellAccessGate`) don't open at all for an incomplete profile; the modal shows, "Not now" goes home.
+- F3: Removed: guest area prompt + localStorage guest area, global RequiredProfileSheet, inline pickup street field (`PickupStreetAddressForm`), `SellProfileGate`, `IncompleteProfileBanner`, `hasRequiredProfile`.
+- F4: Guests see no distance (`useMyArea` = profile area only); the area name still shows. FilterModal's Distance section is hidden without an area.
+- F5: Profile form requires phone, address line 1 and area. `/profile?complete=1` opens in edit mode.
+- F6: `(protected)` layout opens the sign-in modal and redirects guests; Orders in BottomNav now has `requireAuth`.
+- F7: Backend: one guard `assertProfileComplete` (phone + area + address) for listing AND ordering; `assertRequiredProfile` / `PROFILE_REQUIRED` removed; message reworded.
+- F8: Card label bug: `line-clamp-1` on a `flex` element (display -webkit-box) wrapped "Baneshwor · 15 km". Now `min-w-0` + `truncate` span, icon `shrink-0`.
+- Evidence: evidence/followup-guest-home.png (guest, no popup, area only).
+- BE npm test -> 15 files, 66 passed; lint clean. FE vitest -> 21 files, 53 passed; tsc clean; build ok; lint 0 errors/37 warnings (baseline).
+- Not browser-verified yet: complete-profile modal, sell gate, orders guest redirect (need a logged-in session with an incomplete profile).
