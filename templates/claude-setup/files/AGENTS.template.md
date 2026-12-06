@@ -19,7 +19,7 @@ BookPasal is a marketplace for buying and selling books in Nepal (used and new, 
 
 ## Workflow (one ticket at a time)
 1. bp-start: show top 5 tickets, wait for the user to select one, explore code, interview the user one question at a time, write spec.md and vertical slices, get approval. This is the only phase where questions are expected.
-2. bp-build: fully autonomous TDD, slice by slice. No questions except real blockers (see bp-build).
+2. bp-build: fully autonomous TDD, slice by slice, at most 4 slices per session (then `/clear` and `/bp-build` again). No questions except real blockers (see bp-build).
 3. bp-finish: fresh-context review, PRs, handoff summary. The developers do the final review and manual testing.
 Bug fixes found in review follow the same discipline: write a failing test that reproduces it first, then fix.
 
@@ -32,7 +32,7 @@ Bug fixes found in review follow the same discipline: write a failing test that 
 - Nepal context where relevant: NPR currency, Nepali phone numbers and addresses, low-bandwidth and mobile-first users.
 
 ## Verification (hard evidence only)
-- A slice is done only when: its tests pass, the full test suite, lint, typecheck and build pass in every touched repo, and (for UI) the browser check passed with a mobile-viewport screenshot saved in evidence/. Quote the actual command and the result; never claim success without running it.
+- A slice is done only when: its tests pass, frontend typecheck passes, and (for UI) the browser check passed with a mobile-viewport screenshot saved in evidence/. The full test suite (which includes lint and prettier), typecheck and build run once per batch of at most 4 slices (the batch gate), and again in bp-finish. Quote the actual command and the result; never claim success without running it.
 - Baseline rule: Unrelated pre-existing failures (such as legacy frontend lint warnings/errors) are logged as baseline and not unsolicitedly fixed.
 - Do not run the same failing command more than twice without changing something. After 3 different failed fixes, stop and record it in questions.md.
 - If a command cannot be run in this environment, say so plainly instead of assuming it works.

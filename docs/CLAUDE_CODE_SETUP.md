@@ -88,7 +88,7 @@ Type `/` and you should see `/bp-start`, `/bp-build`, `/bp-finish`, `/bp-review`
 | Step | Type | Model | What happens |
 |---|---|---|---|
 | 1 | `/model opus`, then `/bp-start` (or `/bp-start 42`) | Opus | Top 5 tickets → you pick → it explores both repos → interviews you (tap-to-answer questions, recommended answer first) → spec.md + slices → you approve |
-| 2 | `/clear`, `/model sonnet`, then `/bp-build` | Sonnet | Autonomous TDD slice by slice, 480x1050 screenshots, one commit per slice. Asks only on the 5 real blockers |
+| 2 | `/clear`, `/model sonnet`, then `/bp-build` | Sonnet | Autonomous TDD slice by slice, 480x1050 screenshots, one commit per slice. **Stops after 4 slices**: `/clear` and run `/bp-build` again until it says "Built". Fast per-slice checks, full gate once per batch. Asks only on the 5 real blockers |
 | 3 | `/clear`, then `/bp-finish` | either | 4 parallel fresh-context reviewers (per repo × standards/spec) → fixes test-first → asks once to push tracker evidence → pushes branches → opens PRs → checks the PRs → handoff.md |
 | 4 | — | you | Review and merge the PRs on GitHub, manual test from handoff.md, move the board card |
 
