@@ -90,3 +90,15 @@ Notes for review / manual testing:
 - Dev DB state changed during checks: migrated + reseeded, raj has 2 wishlist items. Restore with `npm run db:reset` in the backend if wanted.
 - Observed, not fixed: book/collection detail pages hard-code "Ships from Pokhara" (contradicts the new area label); a Next dev "1 Issue" badge appeared after the add-to-cart flow.
 - The first full BE test run after a migrate down/up on the test DB had one transient failure; 3+ reruns green throughout.
+
+## bp-finish review (2026-12-06)
+Reviewers: bp-reviewer x4 (BE/FE x standards/spec). No code changes resulted; no review commits.
+Fixed: none.
+Dropped (with reason):
+- BE: all existing users get 422 until area set -> D6 "pre-launch, no backfill", intended (flag in PR/handoff).
+- BE spec: order guard also requires street address / shared message -> F7 (developer-approved single guard).
+- FE spec: guest area (B11/B12), required sheet (B13), inline street field (B16), disabled Distance section (B24), protected layout redirect -> all F1-F8 follow-up decisions approved by developer; spec.md/slices not updated to match (noted in handoff).
+- FE checkout empty-id fetch -> hooks have `enabled: !!id`.
+- FE profile `?complete=1` hydration -> tried useEffect fix, lint rule (set-state-in-effect) rejects it and breaks lint test; reverted. Page shows skeleton until session loads so no practical mismatch.
+- Nits not acted on: duplicated distance logic across 3 models, CASE bind-param size, unqualified columns in getBooksBySeller join, unused Checkbox `disabled` prop, vacuous-pass test name in distanceFilter, phone regex differs from checkout PHONE_REGEX, multi-seller checkout distance uses first item, profileGate store not reset on logout.
+Gates re-run: BE npm test 66 passed, lint clean. FE npm test 53 (all pass apart from lint test only when my reverted change was present), tsc clean, build ok, lint 0 errors/37 warnings (baseline).
