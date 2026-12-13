@@ -1,6 +1,6 @@
 # BP-44 progress
 
-status: built, awaiting bp-finish
+status: merged (BE prashantmgk/bookpasal_backend#20 into dev, FE prashantmgk/bookpasal_frontend#19 into develop, both 2026-12-13)
 
 Branches (create in bp-build from up-to-date base): `bookpasal_backend` bp-44-seller-region (from `dev`), `bookpasal_frontend` bp-44-seller-region (from `develop`)
 
@@ -102,3 +102,6 @@ Dropped (with reason):
 - FE profile `?complete=1` hydration -> tried useEffect fix, lint rule (set-state-in-effect) rejects it and breaks lint test; reverted. Page shows skeleton until session loads so no practical mismatch.
 - Nits not acted on: duplicated distance logic across 3 models, CASE bind-param size, unqualified columns in getBooksBySeller join, unused Checkbox `disabled` prop, vacuous-pass test name in distanceFilter, phone regex differs from checkout PHONE_REGEX, multi-seller checkout distance uses first item, profileGate store not reset on logout.
 Gates re-run: BE npm test 66 passed, lint clean. FE npm test 53 (all pass apart from lint test only when my reverted change was present), tsc clean, build ok, lint 0 errors/37 warnings (baseline).
+
+## Merged (2026-12-13)
+BE prashantmgk/bookpasal_backend#20 (dev) and FE prashantmgk/bookpasal_frontend#19 (develop) are merged. The merged history also contains review-fix and follow-up commits after slice 10; see handoff.md.
