@@ -1,6 +1,6 @@
 # BP-27 progress
 
-status: built, awaiting bp-finish
+status: in review
 
 Branches (to create in bp-build): `bp-27-seller-page` in bookpasal_backend (from `dev`) and bookpasal_frontend (from `develop`).
 
