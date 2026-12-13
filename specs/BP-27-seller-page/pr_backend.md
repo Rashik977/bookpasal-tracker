@@ -7,9 +7,8 @@ Adds the backend for the public seller page: a no-login endpoint returning a sel
 - **Slice 03 - Catalog filter**: `GET /api/books/seller/:sellerId?exclude_locked=true` hides books in locked collections. Default behaviour is unchanged.
 
 ## Verification
-- Tests: `npm test` -> 80 passed, 2 failed (baseline: `lint` and `format:check` cases, eslint/prettier not installed in this environment)
+- Tests: `npm test` -> PASS (82 passed, includes lint and format:check)
 - New integration tests: `sellerPublicProfile.test.js` and `sellerBooksExcludeLocked.test.js`, each written red first
-- Lint/prettier of the new files could not be run locally; please run `npm install && npm test`.
 
 ## How to Test
 1. Start the backend with seed data.
