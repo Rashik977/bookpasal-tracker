@@ -31,4 +31,4 @@ See decisions.md (D1-D15, S01-S10).
 - Detail pages hard-code "Ships from Pokhara" in two places, contradicting the area label (observed in slice 1, not fixed; suggest a follow-up ticket).
 - A Next dev "1 Issue" badge appeared after add-to-cart then /cart (dev only, not investigated).
 - Dev login bypass links one user to "mock-google-id"; switch users by nulling `google_id` of the previous one in the local dev DB.
-- Overlaps BP-27 (`seller_area`, seller books endpoint): `bp-27-seller-page` was branched before this merged and has not been rebased.
+- Overlaps BP-27 (`seller_area`, seller books endpoint): `bp-27-seller-page` was cut after this merged, so it already contains the merged BP-44 code (checked 2026-12-13, no rebase needed).
